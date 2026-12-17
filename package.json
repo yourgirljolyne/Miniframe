@@ -1,0 +1,25 @@
+{
+  "name": "miniframe",
+  "version": "1.0.0",
+  "description": "MiniFrame - a z/OS-flavoured mainframe simulator in the browser: ISPF, JCL/JES2, a COBOL compiler, SDSF, SQL and FTP.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.js\""
+  },
+  "keywords": [
+    "mainframe",
+    "cobol",
+    "jcl",
+    "ispf",
+    "3270",
+    "emulator",
+    "jes2",
+    "sdsf"
+  ],
+  "license": "MIT"
+}

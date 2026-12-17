@@ -1,0 +1,14 @@
+//#USER#S JOB (ACCT),'SORT DEMO',CLASS=A,MSGCLASS=X,NOTIFY=&SYSUID
+//*----------------------------------------------------------------*
+//* SORT: KEEP EMPLOYEES PAID MORE THAN 100.00 AN HOUR, ORDER BY   *
+//* RATE DESCENDING AND REFORMAT EACH RECORD WITH OUTREC BUILD.    *
+//*----------------------------------------------------------------*
+//SORT1    EXEC PGM=SORT
+//SYSOUT   DD SYSOUT=*
+//SORTIN   DD DSN=&SYSUID..DATA.EMPLOYEE,DISP=SHR
+//SORTOUT  DD SYSOUT=*
+//SYSIN    DD *
+  INCLUDE COND=(34,5,ZD,GT,10000)
+  SORT FIELDS=(34,5,ZD,D)
+  OUTREC BUILD=(7,20,C' DEPT ',27,3,C' RATE ',34,3,C'.',37,2)
+/*
